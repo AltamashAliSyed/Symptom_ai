@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Diagnosis Result</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ---------- GLOBAL ---------- */
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: radial-gradient(circle at top, #3b2f2f, #1b1b1b);
+    font-family: 'Inter', sans-serif;
+    color: #f5f3ef;
+}
+
+/* ---------- CARD ---------- */
+.card {
+    width: 500px;
+    background: linear-gradient(145deg, #2b2622, #1e1a17);
+    padding: 30px 34px;
+    border-radius: 14px;
+
+    box-shadow:
+        0 20px 40px rgba(0,0,0,0.7),
+        inset 0 0 40px rgba(255,255,255,0.03);
+
+    animation: fadeIn 1s ease;
+}
+
+/* ---------- TITLE ---------- */
+h2 {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+/* ---------- RESULT ---------- */
+.result-box {
+    background: #141210;
+    padding: 18px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+/* ---------- WARNING ---------- */
+.warning {
+    text-align: center;
+    font-size: 0.75rem;
+    opacity: 0.7;
+    margin-top: 18px;
+}
+
+/* ---------- BUTTON ---------- */
+a {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    padding: 10px;
+
+    background: linear-gradient(135deg, #c7a14a, #8f6b2c);
+    color: #1b1b1b;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 6px;
+
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(199,161,74,0.4);
+}
+
+/* ---------- ANIMATION ---------- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>AI Health Guidance</h2>
+
+    <div class="result-box">
+        {{ response }}
+    </div>
+
+    <p class="warning">
+        ⚠️ Always consult a qualified doctor.
+    </p>
+
+    <a href="/">← Check Another Symptom</a>
+</div>
+
+</body>
+</html>

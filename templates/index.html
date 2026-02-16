@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Symptom Checker AI</title>
+
+    <!-- Google Font (Vintage + Professional) -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ---------- GLOBAL ---------- */
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* Vintage background */
+    background: radial-gradient(circle at top, #3b2f2f, #1b1b1b);
+    font-family: 'Inter', sans-serif;
+    color: #f5f3ef;
+}
+
+/* ---------- CONTAINER ---------- */
+.container {
+    background: linear-gradient(145deg, #2b2622, #1e1a17);
+    padding: 28px 32px;
+    width: 420px;
+    border-radius: 14px;
+    box-shadow:
+        0 20px 40px rgba(0,0,0,0.7),
+        inset 0 0 40px rgba(255,255,255,0.03);
+
+    animation: fadeUp 1s ease;
+}
+
+/* ---------- HEADINGS ---------- */
+h2 {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+/* ---------- FORM ---------- */
+label {
+    font-size: 0.85rem;
+    opacity: 0.85;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    margin: 6px 0 16px;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+
+    background: #141210;
+    color: #f5f3ef;
+    font-size: 0.9rem;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #a8a29e;
+}
+
+/* ---------- BUTTON ---------- */
+button {
+    width: 100%;
+    padding: 11px;
+    background: linear-gradient(135deg, #c7a14a, #8f6b2c);
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #1b1b1b;
+    letter-spacing: 0.5px;
+
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(199,161,74,0.4);
+}
+
+/* ---------- LOADER ---------- */
+#loader {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* ---------- FOOTER TEXT ---------- */
+.warning {
+    text-align: center;
+    font-size: 0.75rem;
+    margin-top: 18px;
+    opacity: 0.7;
+}
+
+/* ---------- ANIMATION ---------- */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.loader {
+    display: none;
+    margin-top: 15px;
+    text-align: center;
+    font-size: 14px;
+    color: #9ca3af;
+    animation: fade 1.2s infinite;
+}
+
+@keyframes fade {
+    0% { opacity: 0.3; }
+    50% { opacity: 1; }
+    100% { opacity: 0.3; }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>AI Symptom Checker</h2>
+
+    <form method="post" action="/diagnose/" onsubmit="showLoader()">
+        {% csrf_token %}
+
+        <label>Symptoms</label>
+        <textarea name="symptoms" placeholder="Describe your symptoms" required></textarea>
+
+        <label>Temperature (°F)</label>
+        <input type="number" name="temperature" placeholder="e.g. 101" required>
+
+        <label>Days of Fever</label>
+        <input type="number" name="days" placeholder="e.g. 3" required>
+
+        <button type="submit" id="submitBtn">Analyze</button>
+    </form>
+
+    <div id="loader" class="loader">
+        ⏳ AI is analyzing, please wait...
+    </div>
+
+    <p class="warning">⚠️ AI symptom checker may be wrong sometimes</p>
+</div>
+
+<script>
+function showLoader() {
+    document.getElementById("loader").style.display = "block";
+    document.getElementById("submitBtn").disabled = true;
+    document.getElementById("submitBtn").innerText = "Analyzing...";
+}
+</script>
+
+</body>
+</html>
